@@ -35,9 +35,9 @@ CARDS = [
      "tools": [("kalilinux", "#557C94"), ("burpsuite", "#FF6633"), ("owasp", "#FFFFFF"),
                ("metasploit", "#2596CD"), ("vault", "#FFD814"), ("snyk", "#8C89E8")]},
 ]
-W, H = 960, 430
-CW, CH, D = 440, 172, 9          # card width, height, extrusion depth
-POS = [(26, 24), (494, 24), (26, 228), (494, 228)]
+W, H = 960, 452
+CW, CH, D = 440, 184, 9          # card width, height, extrusion depth
+POS = [(26, 22), (494, 22), (26, 236), (494, 236)]
 
 
 def icon(kind, c):
@@ -87,8 +87,8 @@ def card(i, c, icons):
              f'begin="-{i * .6}s" repeatCount="indefinite"/></circle>{icon(c["icon"], col)}</g>')
     title = f'<text x="{x + 80}" y="{y + 49}" class="t">{escape(c["title"])}</text>'
     bullets = "".join(
-        f'<circle cx="{x + 32}" cy="{y + 84 + k * 22}" r="3" fill="{col}"/>'
-        f'<text x="{x + 44}" y="{y + 88.5 + k * 22}" class="b">{escape(b)}</text>' for k, b in enumerate(c["bullets"]))
+        f'<circle cx="{x + 32}" cy="{y + 86 + k * 25}" r="3" fill="{col}"/>'
+        f'<text x="{x + 44}" y="{y + 91 + k * 25}" class="b">{escape(b)}</text>' for k, b in enumerate(c["bullets"]))
     divider = f'<line x1="{x + 80}" y1="{y + 62}" x2="{x + CW - 24}" y2="{y + 62}" stroke="{col}" stroke-opacity=".25"/>'
     return (shadow + f'<g>{float_anim}{side}{face}{badge}{title}{divider}{bullets}'
             f'<g opacity=".85">{tools_row(x, y, c, icons)}</g></g>')
@@ -119,8 +119,8 @@ def build():
 </defs>
 <style>
   text{{font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}}
-  .t{{font-size:19px;font-weight:700;fill:#f0f6fc}}
-  .b{{font-size:13.5px;fill:#c9d1d9}}
+  .t{{font-size:20px;font-weight:700;fill:#f0f6fc}}
+  .b{{font-size:15px;fill:#c9d1d9}}
   .ic{{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:15px;font-weight:700;text-anchor:middle}}
 </style>
 {"".join(card(i, c, icons) for i, c in enumerate(CARDS))}
