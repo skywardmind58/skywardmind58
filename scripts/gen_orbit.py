@@ -8,24 +8,30 @@ from pathlib import Path
 
 # ---- EDIT ME: (label, background colour, text colour) per ring, inner → outer ----
 RINGS = [
-    {"radius": 95, "tilt": 58, "spin": -18, "dur": 16, "skills": [
-        ("JS", "#F7DF1E", "#111"), ("TS", "#3178C6", "#fff"),
-        ("Python", "#3776AB", "#fff"), ("Rust", "#CE422B", "#fff"),
+    # Languages
+    {"radius": 95, "tilt": 50, "spin": -18, "dur": 18, "skills": [
+        ("Python", "#3776AB", "#fff"), ("TS", "#3178C6", "#fff"),
+        ("Go", "#00ADD8", "#fff"), ("Rust", "#CE422B", "#fff"),
+        ("Java", "#E76F00", "#fff"), ("C#", "#512BD4", "#fff"),
     ]},
-    {"radius": 165, "tilt": 64, "spin": 12, "dur": 24, "skills": [
-        ("React", "#61DAFB", "#111"), ("Node", "#339933", "#fff"),
-        ("Next.js", "#111111", "#fff"), ("Vue", "#42B883", "#fff"),
-        ("Tailwind", "#06B6D4", "#fff"),
+    # Full stack + AI engineering
+    {"radius": 165, "tilt": 56, "spin": 12, "dur": 26, "skills": [
+        ("React", "#61DAFB", "#111"), ("Node.js", "#339933", "#fff"),
+        ("Next.js", "#111111", "#fff"), ("FastAPI", "#009688", "#fff"),
+        ("PyTorch", "#EE4C2C", "#fff"), ("LangChain", "#1C3C3C", "#fff"),
+        ("Hugging Face", "#FFD21E", "#111"),
     ]},
-    {"radius": 240, "tilt": 68, "spin": -6, "dur": 34, "skills": [
-        ("Docker", "#2496ED", "#fff"), ("Git", "#F05032", "#fff"),
-        ("AWS", "#FF9900", "#111"), ("Linux", "#FCC624", "#111"),
-        ("Postgres", "#4169E1", "#fff"), ("Figma", "#A259FF", "#fff"),
+    # DevOps + cybersecurity
+    {"radius": 240, "tilt": 61, "spin": -6, "dur": 36, "skills": [
+        ("Docker", "#2496ED", "#fff"), ("Kubernetes", "#326CE5", "#fff"),
+        ("Terraform", "#7B42BC", "#fff"), ("AWS", "#FF9900", "#111"),
+        ("CI/CD", "#2088FF", "#fff"), ("Kali Linux", "#557C94", "#fff"),
+        ("Burp Suite", "#FF6633", "#fff"), ("Vault", "#FFD814", "#111"),
     ]},
 ]
 CORE_LABEL = "</>"
-TITLE = "TECH UNIVERSE"
-W, H = 640, 400
+TITLE = "FULL STACK · AI · DEVOPS · SECURITY"
+W, H = 640, 460
 CX, CY = W / 2, H / 2 + 10
 STEPS = 72  # keyframes per orbit
 
